@@ -1,5 +1,14 @@
+<<<<<<< HEAD
 import { Tabs } from 'expo-router';
 import React from 'react';
+=======
+import { Tabs } from "expo-router";
+import { tabs } from "@/constants/data";
+import { View, ImageSourcePropType } from "react-native";
+import { Image } from "react-native";
+import clsx from "clsx";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { colors, components } from "@/constants/theme";
 
 import { HapticTab } from '@/components/haptic-tab';
 import { IconSymbol } from '@/components/ui/icon-symbol';
@@ -32,4 +41,17 @@ export default function TabLayout() {
       />
     </Tabs>
   );
+interface TabIconProps {
+    focused: boolean;
+    icon: ImageSourcePropType;
+}
+
+const TabIcon = ({ focused, icon }: TabIconProps) => {
+    return (
+        <View className="tabs-icon">
+            <View className={clsx('tabs-pill', focused && 'tabs-active')}>
+                <Image source={icon} resizeMode="contain" className="tabs-glyph"/>
+            </View>
+        </View>
+    )
 }
